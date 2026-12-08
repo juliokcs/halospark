@@ -1,9 +1,9 @@
 'use strict';
 
 /* ===== Configuração: edite só aqui ===== */
-const WHATSAPP = '5511900000000';   // CONFIRMAR: número real (DDI+DDD+número, só dígitos)
-const TELEFONE = '';                // CONFIRMAR: ex. '551123456789'. Vazio = não aparece na página
-const AVALIACAO_URL = '#';          // CONFIRMAR: link de avaliação do Google
+const WHATSAPP = '5511977670384';   // DDI+DDD+número, só dígitos
+const TELEFONE = '5511977670384';   // DDI+DDD+número, só dígitos. Vazio = não aparece na página
+const AVALIACAO_URL = 'https://g.page/r/Cc-MUnz27e9WECE/review';
 const MENSAGEM_WHATS = 'Olá! Vi o site do Halos Park e queria uma informação.';
 const MAPA_URL = 'https://www.google.com/maps?q=Rua+Dr.+Zuquim,+449,+Santana,+S%C3%A3o+Paulo,+SP&output=embed';
 
@@ -13,8 +13,8 @@ const HORAS_MIN = 1;
 const HORAS_MAX = 12;
 
 const FUSO = 'America/Sao_Paulo';
-// Horários por dia da semana (0 = domingo ... 6 = sábado). null = sem funcionamento conhecido.
-// CONFIRMAR: sábado, domingo e feriados. Para incluir o sábado: 6: { abre: '07:30', fecha: '13:00' }
+// Horários por dia da semana (0 = domingo ... 6 = sábado). null = fechado.
+// Para abrir aos sábados no futuro: 6: { abre: '07:30', fecha: '13:00' }
 const HORARIOS = {
   0: null,
   1: { abre: '07:30', fecha: '19:00' },
@@ -25,10 +25,31 @@ const HORARIOS = {
   6: null,
 };
 const AVISO_FECHANDO_MIN = 30;
+
+// Feriados em que o estacionamento fica fechado, 'AAAA-MM-DD'.
+// atualizar todo ano
+// Nacionais + estadual de SP (9/7) + municipal de São Paulo (25/1, aniversário da cidade).
+// Móveis: Sexta-feira Santa = Páscoa - 2 dias; Corpus Christi = Páscoa + 60 dias (Páscoa: 2026-04-05, 2027-03-28).
+// Carnaval é ponto facultativo e não está na lista.
+const FERIADOS = [
+  // 2026
+  '2026-01-01', '2026-01-25', '2026-04-03', '2026-04-21', '2026-05-01', '2026-06-04',
+  '2026-07-09', '2026-09-07', '2026-10-12', '2026-11-02', '2026-11-15', '2026-11-20', '2026-12-25',
+  // 2027
+  '2027-01-01', '2027-01-25', '2027-03-26', '2027-04-21', '2027-05-01', '2027-05-27',
+  '2027-07-09', '2027-09-07', '2027-10-12', '2027-11-02', '2027-11-15', '2027-11-20', '2027-12-25',
+];
 const NOMES_DIA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
 /* ===== Links de contato ===== */
 const $$ = (seletor) => document.querySelectorAll(seletor);
+
+// '5511977670384' -> '(11) 97767-0384'
+function formatarTelefone(digitos) {
+  const nacional = digitos.replace(/^55/, '');
+  const numero = nacional.slice(2);
+  return `(${nacional.slice(0, 2)}) ${numero.slice(0, -4)}-${numero.slice(-4)}`;
+}
 
 function preencherLinks() {
   const whats = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATS)}`;
@@ -37,7 +58,7 @@ function preencherLinks() {
   if (TELEFONE) {
     $$('[data-tel]').forEach((a) => {
       a.href = `tel:+${TELEFONE}`;
-      a.textContent = `+${TELEFONE}`;
+      a.textContent = formatarTelefone(TELEFONE);
     });
     $$('[data-tel-item]').forEach((li) => { li.hidden = false; });
   }
@@ -53,34 +74,57 @@ function rotuloHora(min) {
   return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}h`;
 }
 
-function agoraEmSaoPaulo() {
+function agoraEmSaoPaulo(instante) {
   const partes = new Intl.DateTimeFormat('en-US', {
-    timeZone: FUSO, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
-  }).formatToParts(new Date());
+    timeZone: FUSO, year: 'numeric', month: 'numeric', day: 'numeric',
+    weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
+  }).formatToParts(instante);
   const valor = (tipo) => partes.find((p) => p.type === tipo).value;
-  const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(valor('weekday'));
-  return { dia, min: (Number(valor('hour')) % 24) * 60 + Number(valor('minute')) };
+  return {
+    dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(valor('weekday')),
+    min: (Number(valor('hour')) % 24) * 60 + Number(valor('minute')),
+    ano: Number(valor('year')),
+    mes: Number(valor('month')),
+    diaMes: Number(valor('day')),
+  };
 }
 
-function estadoAtual() {
-  const { dia, min } = agoraEmSaoPaulo();
-  const hoje = HORARIOS[dia];
-  if (hoje) {
+// Data 'AAAA-MM-DD' de hoje + d dias, no calendário de São Paulo.
+function dataISO(agora, d) {
+  return new Date(Date.UTC(agora.ano, agora.mes - 1, agora.diaMes + d)).toISOString().slice(0, 10);
+}
+
+// Texto da próxima abertura ("abre seg às 7:30h"), pulando dias fechados e feriados.
+function proximaAbertura(agora) {
+  for (let d = 0; d <= 14; d++) {
+    const dia = (agora.dia + d) % 7;
+    const h = HORARIOS[dia];
+    if (!h || FERIADOS.includes(dataISO(agora, d))) continue;
+    if (d > 0 || agora.min < minutos(h.abre)) {
+      const quando = d === 0 ? 'hoje' : d === 1 ? 'amanhã' : NOMES_DIA[dia];
+      return `abre ${quando} às ${rotuloHora(minutos(h.abre))}`;
+    }
+  }
+  return null;
+}
+
+function estadoAtual(instante = new Date()) {
+  const agora = agoraEmSaoPaulo(instante);
+  const feriado = FERIADOS.includes(dataISO(agora, 0));
+  const hoje = HORARIOS[agora.dia];
+
+  if (!feriado && hoje) {
     const fecha = minutos(hoje.fecha);
-    if (min >= minutos(hoje.abre) && min < fecha) {
-      return fecha - min < AVISO_FECHANDO_MIN
+    if (agora.min >= minutos(hoje.abre) && agora.min < fecha) {
+      return fecha - agora.min < AVISO_FECHANDO_MIN
         ? { aberto: true, texto: `Fecha às ${rotuloHora(fecha)}` }
         : { aberto: true, texto: 'Aberto agora' };
     }
   }
-  for (let d = 0; d <= 7; d++) {
-    const h = HORARIOS[(dia + d) % 7];
-    if (h && (d > 0 || min < minutos(h.abre))) {
-      const quando = d === 0 ? 'hoje' : d === 1 ? 'amanhã' : NOMES_DIA[(dia + d) % 7];
-      return { aberto: false, texto: `Fechado · abre ${quando} às ${rotuloHora(minutos(h.abre))}` };
-    }
-  }
-  return { aberto: false, texto: 'Fechado' };
+
+  const proxima = proximaAbertura(agora);
+  const base = feriado ? 'Fechado · feriado' : 'Fechado';
+  return { aberto: false, texto: proxima ? `${base} · ${proxima}` : base };
 }
 
 function atualizarSelo() {

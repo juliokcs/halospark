@@ -47,7 +47,7 @@ h3{font-size:1.5rem}
 .link:focus-visible{background-size:100% 3px}
 
 /* Selo aberto/fechado */
-.selo{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--cinza-selo);color:#fff;font-size:.75rem;font-weight:600;line-height:1.2;white-space:nowrap}
+.selo{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--cinza-selo);color:#fff;font-size:.75rem;font-weight:600;line-height:1.15;min-width:0}
 .selo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--texto-suave);flex:none}
 .selo.aberto{background:var(--verde-selo)}
 .selo.aberto::before{background:#7CFFB0}
@@ -55,11 +55,11 @@ h3{font-size:1.5rem}
 /* Header */
 .topo{position:fixed;inset:0 0 auto 0;z-index:20;height:var(--h-topo);background:var(--azul);color:#fff}
 .topo-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;min-height:48px}
+.logo{flex:none;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;min-height:48px}
 .logo-marca{width:32px;height:32px;flex:none}
 .logo-txt{display:flex;flex-direction:column;line-height:1}
-.logo-nome{font-size:1.375rem;letter-spacing:.02em}
-.logo-sub{margin-top:2px;font-size:.5625rem;letter-spacing:.14em;color:var(--texto-suave);font-weight:600}
+.logo-nome{font-size:1.375rem;letter-spacing:.02em;white-space:nowrap}
+.logo-sub{white-space:nowrap;margin-top:2px;font-size:.5625rem;letter-spacing:.14em;color:var(--texto-suave);font-weight:600}
 .topo-nav{display:none}
 
 /* Hero */
@@ -126,6 +126,7 @@ h3{font-size:1.5rem}
 .faixa-in{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .faixa-horas{display:flex;flex-direction:column;font-size:1.25rem;line-height:1.4;color:var(--amarelo)}
 .faixa-sep{display:none}
+.faixa-fechado{font-size:1rem;color:var(--texto-suave)}
 
 /* Entrada */
 .entrada-grade{display:grid;gap:28px;align-items:center}
