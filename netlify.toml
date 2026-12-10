@@ -1,0 +1,29 @@
+# Cache em produção (Netlify).
+# CSS e JS têm versão no nome (style.v2.css, main.v2.js): ao mudar o conteúdo, renomear (v3...)
+# e atualizar index.html. Arquivos em /assets/* também são "immutable": ao trocar uma foto,
+# use um nome novo (ex.: fachada-v2-800.webp), senão o navegador mantém a antiga por 1 ano.
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

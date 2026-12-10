@@ -160,6 +160,26 @@ function iniciarCalculadora() {
   desenhar();
 }
 
+/* ===== Mapa: o iframe só é criado a 600px de entrar na tela ===== */
+function iniciarMapa() {
+  const caixa = document.querySelector('[data-mapa-src]');
+  if (!caixa) return;
+  const criar = () => {
+    const quadro = document.createElement('iframe');
+    quadro.src = caixa.dataset.mapaSrc;
+    quadro.title = caixa.dataset.mapaTitulo;
+    quadro.loading = 'lazy';
+    quadro.referrerPolicy = 'no-referrer-when-downgrade';
+    quadro.allowFullscreen = true;
+    caixa.append(quadro);
+  };
+  if (!('IntersectionObserver' in window)) { criar(); return; }
+  const obs = new IntersectionObserver((entradas) => {
+    if (entradas[0].isIntersecting) { obs.disconnect(); criar(); }
+  }, { rootMargin: '600px' });
+  obs.observe(caixa);
+}
+
 /* ===== Animações ao rolar ===== */
 function iniciarRevelar() {
   const alvos = $$('.revelar, .ticket-wrap');
@@ -247,6 +267,7 @@ preencherLinks();
 atualizarSelo();
 setInterval(atualizarSelo, 60000);
 iniciarCalculadora();
+iniciarMapa();
 iniciarRevelar();
 iniciarVaga();
 iniciarFab();
