@@ -92,6 +92,12 @@
 <main id="inicio">
 
   <section class="hero" aria-labelledby="titulo">
+    <picture class="hero-fundo">
+      <source media="(max-width:767px)" srcset="assets/entrada-rampa-vertical.webp" type="image/webp">
+      <source media="(max-width:767px)" srcset="assets/entrada-rampa-vertical.jpg">
+      <source srcset="assets/entrada-rampa.webp" type="image/webp">
+      <img src="assets/entrada-rampa.jpg" alt="" width="1599" height="899" fetchpriority="high">
+    </picture>
     <div class="cont hero-grade">
       <div class="hero-texto">
         <h1 id="titulo">Estacionamento em Santana</h1>
@@ -172,17 +178,17 @@
 
   <section class="sec sec--clara" id="entrada" aria-labelledby="t-entrada">
     <div class="cont entrada-grade">
-      <!-- Quando existir assets/fachada.webp, trocar o placeholder por:
-           <picture><source srcset="assets/fachada.webp" type="image/webp"><img src="assets/fachada.jpg" alt="Fachada do Halos Park com a placa azul e amarela do número 449" width="800" height="600" loading="lazy"></picture>
-           e reposicionar a seta (.entrada-seta) sobre a rampa. -->
       <figure class="foto revelar">
-        <div class="foto-ph" role="img" aria-label="Foto da fachada (em breve)">
-          <span>Foto da fachada</span>
-          <svg class="entrada-seta" viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false">
-            <path d="M8 12 C 30 12, 70 20, 88 62" fill="none" stroke="#F5B700" stroke-width="9" stroke-linecap="round"/>
-            <path d="M66 62 L90 80 L106 50 Z" fill="#F5B700" stroke="#F5B700" stroke-width="4" stroke-linejoin="round"/>
-          </svg>
-        </div>
+        <picture>
+          <source srcset="assets/fachada.webp" type="image/webp">
+          <img src="assets/fachada.jpg" alt="Fachada do Halos Park: rampa de entrada à esquerda da placa azul e amarela com o número 449" width="1599" height="899" loading="lazy">
+        </picture>
+        <svg class="entrada-seta" viewBox="0 0 1599 899" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M800 250 C 800 360, 700 420, 668 500 M668 500 L650 400 M668 500 L760 440" stroke="#141B4D" stroke-width="44"/>
+            <path d="M800 250 C 800 360, 700 420, 668 500 M668 500 L650 400 M668 500 L760 440" stroke="#F5B700" stroke-width="26"/>
+          </g>
+        </svg>
       </figure>
       <div class="entrada-texto revelar" style="--i:1">
         <h2 id="t-entrada">Como encontrar a entrada</h2>
@@ -191,20 +197,24 @@
     </div>
   </section>
 
-  <!-- CONFIRMAR: seção "Por que estacionar aqui". Descomentar quando os diferenciais forem confirmados
-       (vagas cobertas, manobrista, formas de pagamento, mensalista). Os 3 cards abaixo são só exemplos.
-
   <section class="sec sec--escura" aria-labelledby="t-porque">
     <div class="cont">
       <h2 id="t-porque" class="revelar">Por que estacionar aqui</h2>
+      <ul class="galeria" aria-label="Fotos do estacionamento">
+        <li><picture><source srcset="assets/patio-coberto.webp" type="image/webp"><img src="assets/patio-coberto.jpg" alt="Pátio coberto do estacionamento com vagas demarcadas" width="1599" height="899" loading="lazy"></picture></li>
+        <li><picture><source srcset="assets/patio-descoberto.webp" type="image/webp"><img src="assets/patio-descoberto.jpg" alt="Pátio descoberto do estacionamento" width="1599" height="899" loading="lazy"></picture></li>
+        <li><picture><source srcset="assets/vagas-cobertas.webp" type="image/webp"><img src="assets/vagas-cobertas.jpg" alt="Vagas cobertas com cabine de atendimento" width="1599" height="899" loading="lazy"></picture></li>
+        <li><picture><source srcset="assets/patio.webp" type="image/webp"><img src="assets/patio.jpg" alt="Vista geral do pátio do estacionamento" width="1599" height="899" loading="lazy"></picture></li>
+      </ul>
+      <!-- CONFIRMAR: diferenciais (vagas cobertas, manobrista, formas de pagamento, mensalista). Descomentar os cards quando confirmados; os 3 abaixo são só exemplos.
       <ul class="cards">
         <li class="card revelar" style="--i:0"><h3>Vagas cobertas</h3><p>CONFIRMAR: descrição.</p></li>
         <li class="card revelar" style="--i:1"><h3>Manobrista</h3><p>CONFIRMAR: descrição.</p></li>
         <li class="card revelar" style="--i:2"><h3>Formas de pagamento</h3><p>CONFIRMAR: descrição.</p></li>
       </ul>
+      -->
     </div>
   </section>
-  -->
 
   <section class="sec sec--clara sec--local" id="como-chegar" aria-labelledby="t-local">
     <div class="cont local-grade">
