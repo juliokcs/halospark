@@ -31,7 +31,7 @@ h1,h2,h3,.logo-nome,.carimbo{font-family:'Barlow Condensed',Impact,sans-serif;fo
 h1{font-size:clamp(2.5rem,8vw,5rem)}
 h2{font-size:clamp(1.75rem,5vw,3rem)}
 h3{font-size:1.5rem}
-.mono,.preco,.hero-resumo,.faixa-horas,.calc-total,.calc-horas,.hero-449,.pista-449{font-family:'Space Mono',ui-monospace,monospace;font-weight:700}
+.mono,.preco,.hero-resumo,.faixa-horas,.calc-total,.calc-horas,.pista-449{font-family:'Space Mono',ui-monospace,monospace;font-weight:700}
 
 /* Botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid transparent;border-radius:6px;font:600 1.0625rem/1 'Barlow',sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:transform 150ms,box-shadow 150ms}
@@ -72,7 +72,27 @@ h3{font-size:1.5rem}
 .hero-resumo{margin-top:20px;font-size:.9375rem;line-height:1.5}
 .botoes{display:flex;flex-direction:column;gap:12px;margin-top:28px}
 .botoes .btn{width:100%}
-.hero-vaga{display:none}
+
+/* Cena do carro (hero) */
+.cena{padding:24px 24px 32px;background:var(--fundo);border-radius:24px;overflow:hidden}
+.cena-palco{position:relative;aspect-ratio:1200/362}
+.cena-carro,.cena-corpo{position:absolute;inset:0}
+.cena-carro{animation:cena-entrar 1.6s cubic-bezier(.2,.8,.2,1) both}
+.cena-corpo{transform-origin:50% 100%;animation:cena-balanco .7s ease-out 1.3s both}
+.cena-sombra{position:absolute;left:4%;width:92%;top:90%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,27,77,.45),rgba(20,27,77,0))}
+.cena-chassi{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.cena-roda{position:absolute;z-index:1;width:14.36%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.cena-roda img{width:100%;height:100%;animation:cena-girar 1.6s cubic-bezier(.2,.8,.2,1) both}
+.cena-roda--d{left:13.65%;top:74%}
+.cena-roda--t{left:76.53%;top:75.38%}
+@keyframes cena-entrar{from{transform:translateX(115%)}to{transform:none}}
+@keyframes cena-girar{to{transform:rotate(-720deg)}}
+@keyframes cena-balanco{
+  0%{transform:none}
+  30%{transform:rotate(-.8deg) translateY(1.5%)}
+  65%{transform:rotate(.4deg) translateY(-.6%)}
+  100%{transform:none}
+}
 
 /* Pista */
 .pista{position:relative;height:90px;overflow:hidden;background:var(--azul-noite);container-type:inline-size}
@@ -217,8 +237,6 @@ h3{font-size:1.5rem}
   .cont{padding-inline:48px}
   body{font-size:1.125rem}
   .hero-grade{grid-template-columns:1.3fr 1fr;align-items:center;gap:64px}
-  .hero-vaga{display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px;background:var(--azul-noite);border-radius:8px}
-  .hero-449{font-size:3.5rem;line-height:1;color:var(--amarelo)}
   .topo-in{gap:24px}
   .topo-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
   .btn--topo{display:inline-flex;min-height:48px;padding:0 20px}
