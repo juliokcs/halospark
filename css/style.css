@@ -115,7 +115,7 @@ h3{font-size:1.5rem}
 .vaga-roda--t{left:76.53%;top:75.38%}
 @keyframes vaga-entrar{from{transform:translateX(110vw)}to{transform:none}}
 @keyframes vaga-girar{to{transform:rotate(-900deg)}}
-@keyframes vaga-balanco{50%{transform:translateY(3px) rotate(-.5deg)}}
+@keyframes vaga-balanco{50%{transform:translateY(3px)}}
 .baloes{position:absolute;inset:0;z-index:3;pointer-events:none}
 .balao{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:var(--bw);height:var(--bh);padding:8px;text-align:center;font:600 .8125rem/1.15 'Barlow',sans-serif;color:var(--texto);background:rgba(240,240,240,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.06);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.08);opacity:0;transform:translateY(10px);filter:blur(4px);transition:opacity 450ms,transform 450ms,filter 450ms}
 .balao.on{opacity:1;transform:none;filter:none}
@@ -177,6 +177,8 @@ h3{font-size:1.5rem}
 /* Cards (seção comentada no HTML) */
 .cards{display:grid;gap:16px;margin-top:28px}
 .card{padding:24px;border:2px solid var(--texto-suave);border-radius:8px}
+.card svg{width:28px;height:28px;margin-bottom:12px;fill:none;stroke:var(--amarelo);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin-top:6px;color:var(--texto-suave)}
 
 /* Local */
 .local-grade{display:grid;gap:28px}
@@ -239,12 +241,13 @@ h3{font-size:1.5rem}
   .preco{font-size:clamp(2rem,5.2vw,3.25rem)}
   .preco--m{font-size:clamp(1.5rem,3.6vw,2.25rem)}
   .entrada-grade{grid-template-columns:1fr 1fr;gap:48px}
-  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
   .galeria{display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:visible}
   .galeria li{flex:none}
   .mapa{height:360px}
 }
 @media (min-width:1024px){
+  .cards{grid-template-columns:repeat(3,1fr)}
   .hero{min-height:min(80vh,640px)}
   .hero::before{background:linear-gradient(90deg,rgba(35,48,138,.95) 0%,rgba(35,48,138,.85) 45%,rgba(35,48,138,.35) 100%)}
   .hero-grade{grid-template-columns:1.2fr 1fr;align-items:center;gap:64px}
