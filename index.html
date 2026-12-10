@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuQ.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;600&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=Space+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 
@@ -83,7 +83,6 @@
     <nav class="topo-nav" aria-label="Principal">
       <a class="link" href="#precos">Preços</a>
       <a class="link" href="#horario">Horário</a>
-      <a class="link" href="#como-chegar">Como chegar</a>
       <a class="btn btn--amarelo btn--topo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Dr.+Zuquim,+449,+Santana,+São+Paulo,+SP" target="_blank" rel="noopener">Como chegar</a>
     </nav>
   </div>
@@ -100,36 +99,68 @@
     </picture>
     <div class="cont hero-grade">
       <div class="hero-texto">
-        <h1 id="titulo">Estacionamento em Santana</h1>
+        <p class="hero-rotulo">ESTACIONAMENTO · Nº 449</p>
+        <h1 id="titulo">Estacione em<br><span class="amarelo">Santana</span></h1>
         <p class="hero-sub">Rua Dr. Zuquim, 449 · entrada pela rampa ao lado do prédio</p>
-        <p class="hero-resumo">1ª hora R$ 14,00 · seg a sex 7:30h–19:00h</p>
         <div class="botoes">
           <a class="btn btn--amarelo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Dr.+Zuquim,+449,+Santana,+São+Paulo,+SP" target="_blank" rel="noopener">Como chegar</a>
           <a class="btn btn--whats" href="#" data-whats target="_blank" rel="noopener">WhatsApp</a>
         </div>
+        <ul class="selos-hero">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12 12 4l10 8"/><path d="M5 11v9M19 11v9"/></svg>Vagas cobertas</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>Atendimento na cabine</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Seg a sex 7:30–19:00</li>
+        </ul>
+      </div>
+      <div class="hero-ticket">
+        <div class="hero-ticket-corpo">
+          <div class="ht-topo">
+            <span class="ht-marca">HALOS PARK</span>
+            <span class="rotulo">1ª hora</span>
+            <span class="preco">R$ 14,00</span>
+          </div>
+          <div class="ht-base">
+            <span class="rotulo">Demais</span>
+            <span class="preco preco--m">R$ 4,00 por hora</span>
+            <span class="selo" data-status>Aberto agora</span>
+          </div>
+        </div>
+        <span class="hero-carimbo" aria-hidden="true">HP</span>
       </div>
     </div>
   </section>
 
-  <!-- Vaga 449: carro estaciona e os balões de informação aparecem em pares (js/main.js, array PARES) -->
-  <section class="vaga" id="vaga" aria-label="Halos Park, nº 449">
-    <p class="vaga-rotulo">HALOS PARK · Nº 449</p>
-    <div class="vaga-palco" aria-hidden="true">
-      <div class="vaga-chao">
-        <div class="vaga-ret"></div>
-        <span class="vaga-num">449</span>
+  <!-- Vaga 449: carro estaciona e os balões aparecem em pares (js/main.js, array PARES) -->
+  <section class="vaga" id="vaga" aria-labelledby="t-vaga">
+    <div class="cont vaga-grade">
+      <div class="vaga-texto">
+        <p class="vaga-rotulo">HALOS PARK · Nº 449</p>
+        <h2 id="t-vaga">Chegou, estacionou.</h2>
+        <p>Sem sustos: preço por hora claro, entrada fácil pela rampa e vagas cobertas na Rua Dr. Zuquim.</p>
+        <a class="link vaga-link" href="#precos">Ver preços</a>
       </div>
-      <div class="vaga-carro">
-        <span class="vaga-sombra"></span>
-        <div class="vaga-corpo">
-          <span class="vaga-roda vaga-roda--d"><img src="assets/roda.webp" alt="" width="172" height="172"></span>
-          <span class="vaga-roda vaga-roda--t"><img src="assets/roda.webp" alt="" width="172" height="172"></span>
-          <img class="vaga-chassi" src="assets/carro.webp" alt="" width="1200" height="362" loading="lazy">
+      <div class="vaga-cena" aria-hidden="true">
+        <div class="vaga-quadro">
+          <svg class="vaga-vaga" viewBox="0 0 100 56" preserveAspectRatio="none" focusable="false">
+            <polygon points="9,0 91,0 100,56 0,56" fill="#F4F4F0"/>
+            <path d="M9 0 0 56M91 0 100 56" fill="none" stroke="#F5B700" stroke-width="5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="vaga-num">449</span>
+          <div class="vaga-palco">
+            <div class="vaga-carro">
+              <span class="vaga-sombra"></span>
+              <div class="vaga-corpo">
+                <span class="vaga-roda vaga-roda--d"><img src="assets/roda.webp" alt="" width="172" height="172"></span>
+                <span class="vaga-roda vaga-roda--t"><img src="assets/roda.webp" alt="" width="172" height="172"></span>
+                <img class="vaga-chassi" src="assets/carro.webp" alt="" width="1200" height="362" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="baloes" data-baloes>
+            <div class="balao balao--e"></div>
+            <div class="balao balao--d"></div>
+          </div>
         </div>
-      </div>
-      <div class="baloes" data-baloes>
-        <div class="balao balao--e"></div>
-        <div class="balao balao--d"></div>
       </div>
     </div>
   </section>

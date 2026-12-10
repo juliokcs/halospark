@@ -193,18 +193,20 @@ function iniciarRevelar() {
 
 /* ===== Vaga 449: balões em pares (edite só o array PARES) ===== */
 const ICONES = {
-  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   etiqueta: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>',
-  calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-  fechado: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  moeda: '<circle cx="12" cy="12" r="9"/><path d="M14.500 9.200c-.6-.8-1.600-1.200-2.500-1.200-1.400 0-2.500.8-2.500 2s1.100 1.700 2.500 2 2.500.8 2.500 2-1.100 2-2.500 2c-1 0-2-.4-2.500-1.200M12 6.500V8M12 16v1.500"/>',
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   pino: '<path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  telhado: '<path d="M2 12 12 4l10 8"/><path d="M5 11v9M19 11v9"/>',
+  telefone: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
   seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
 };
-// Cada par: balão da esquerda (frente do carro) e da direita (traseira). Máx. 2 linhas de texto.
+// Cada par: balão da esquerda (frente do carro) e da direita (traseira). Texto curto (até ~20 caracteres, 2 linhas).
 const PARES = [
-  { e: { icone: 'relogio', texto: '1ª hora R$ 14,00' }, d: { icone: 'etiqueta', texto: 'Demais R$ 4,00 por hora' } },
-  { e: { icone: 'calendario', texto: 'Seg a sex 7:30h–19:00h' }, d: { icone: 'fechado', texto: 'Sáb, dom e feriados fechado' } },
+  { e: { icone: 'etiqueta', texto: '1ª hora R$ 14,00' }, d: { icone: 'moeda', texto: 'R$ 4,00 por hora' } },
+  { e: { icone: 'relogio', texto: 'Seg a sex 7:30h–19h' }, d: { icone: 'relogio', texto: 'Sáb e dom fechado' } },
   { e: { icone: 'pino', texto: 'Rua Dr. Zuquim, 449' }, d: { icone: 'seta', texto: 'Entrada pela rampa' } },
+  { e: { icone: 'telhado', texto: 'Vagas cobertas' }, d: { icone: 'telefone', texto: 'Fale no WhatsApp' } },
 ];
 
 function iniciarVaga() {
