@@ -108,37 +108,31 @@
           <a class="btn btn--whats" href="#" data-whats target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
-      <div class="cena" aria-hidden="true">
-        <div class="cena-palco">
-          <div class="cena-carro">
-            <span class="cena-sombra"></span>
-            <div class="cena-corpo">
-              <span class="cena-roda cena-roda--d"><img src="assets/roda.webp" alt="" width="172" height="172"></span>
-              <span class="cena-roda cena-roda--t"><img src="assets/roda.webp" alt="" width="172" height="172"></span>
-              <img class="cena-chassi" src="assets/carro.webp" alt="" width="1200" height="362">
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Pista: carro estacionando na vaga 449 (decorativo) -->
-  <div class="pista" aria-hidden="true">
-    <div class="pista-linha"></div>
-    <span class="pista-449">449</span>
-    <div class="pista-vaga"></div>
-    <svg class="carro" width="120" height="50" viewBox="0 0 120 50" focusable="false">
-      <path d="M4 38 V28 q0-5 5-6 l14-2 q6-12 18-14 h26 q14 0 24 14 l16 4 q5 1 5 6 v8 z" fill="#F5B700"/>
-      <path d="M30 20 q4-8 13-9 h12 v10 z M60 11 h8 q9 1 15 10 H60 z" fill="#23308A"/>
-      <g class="roda" style="transform-origin:30px 38px">
-        <circle cx="30" cy="38" r="9" fill="#141B4D"/><circle cx="30" cy="38" r="3.5" fill="#F7F7F2"/><path d="M30 31v14M23 38h14" stroke="#F7F7F2" stroke-width="1.5"/>
-      </g>
-      <g class="roda" style="transform-origin:92px 38px">
-        <circle cx="92" cy="38" r="9" fill="#141B4D"/><circle cx="92" cy="38" r="3.5" fill="#F7F7F2"/><path d="M92 31v14M85 38h14" stroke="#F7F7F2" stroke-width="1.5"/>
-      </g>
-    </svg>
-  </div>
+  <!-- Vaga 449: carro estaciona e os balões de informação aparecem em pares (js/main.js, array PARES) -->
+  <section class="vaga" id="vaga" aria-label="Halos Park, nº 449">
+    <p class="vaga-rotulo">HALOS PARK · Nº 449</p>
+    <div class="vaga-palco" aria-hidden="true">
+      <div class="vaga-chao">
+        <div class="vaga-ret"></div>
+        <span class="vaga-num">449</span>
+      </div>
+      <div class="vaga-carro">
+        <span class="vaga-sombra"></span>
+        <div class="vaga-corpo">
+          <span class="vaga-roda vaga-roda--d"><img src="assets/roda.webp" alt="" width="172" height="172"></span>
+          <span class="vaga-roda vaga-roda--t"><img src="assets/roda.webp" alt="" width="172" height="172"></span>
+          <img class="vaga-chassi" src="assets/carro.webp" alt="" width="1200" height="362" loading="lazy">
+        </div>
+      </div>
+      <div class="baloes" data-baloes>
+        <div class="balao balao--e"></div>
+        <div class="balao balao--d"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="sec sec--clara" id="precos" aria-labelledby="t-precos">
     <div class="cont">

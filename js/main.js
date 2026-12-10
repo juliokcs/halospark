@@ -189,14 +189,63 @@ function iniciarRevelar() {
     });
   }, { threshold: 0.15 });
   alvos.forEach((el) => obs.observe(el));
+}
 
-  const pista = document.querySelector('.pista');
-  if (pista) {
-    const obsPista = new IntersectionObserver((entradas) => {
-      if (entradas[0].isIntersecting) { pista.classList.add('na-tela'); obsPista.disconnect(); }
-    }, { threshold: 0.5 });
-    obsPista.observe(pista);
+/* ===== Vaga 449: balões em pares (edite só o array PARES) ===== */
+const ICONES = {
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  etiqueta: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>',
+  calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  fechado: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  pino: '<path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+// Cada par: balão da esquerda (frente do carro) e da direita (traseira). Máx. 2 linhas de texto.
+const PARES = [
+  { e: { icone: 'relogio', texto: '1ª hora R$ 14,00' }, d: { icone: 'etiqueta', texto: 'Demais R$ 4,00 por hora' } },
+  { e: { icone: 'calendario', texto: 'Seg a sex 7:30h–19:00h' }, d: { icone: 'fechado', texto: 'Sáb, dom e feriados fechado' } },
+  { e: { icone: 'pino', texto: 'Rua Dr. Zuquim, 449' }, d: { icone: 'seta', texto: 'Entrada pela rampa' } },
+];
+
+function iniciarVaga() {
+  const secao = document.getElementById('vaga');
+  const caixa = secao && secao.querySelector('[data-baloes]');
+  if (!caixa) return;
+  const lados = { e: caixa.querySelector('.balao--e'), d: caixa.querySelector('.balao--d') };
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function preencher(par, nivel) {
+    caixa.dataset.nivel = nivel;
+    ['e', 'd'].forEach((lado) => {
+      const { icone, texto } = par[lado];
+      const el = lados[lado];
+      el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONES[icone]}</svg>`;
+      el.append(texto);
+    });
   }
+  const alternar = (ligado) => Object.values(lados).forEach((el) => el.classList.toggle('on', ligado));
+
+  async function ciclo() {
+    await espera(1800 + 300);               // carro para (1,8 s) + 300 ms
+    for (let n = 0; ; n++) {
+      preencher(PARES[n % PARES.length], n % 2 === 0 ? 'alto' : 'baixo');
+      alternar(true);
+      await espera(450 + 2400);
+      alternar(false);
+      await espera(450);
+    }
+  }
+
+  function ativar() {
+    secao.classList.add('ativa');
+    if (reduzido) { preencher(PARES[0], 'alto'); alternar(true); } else ciclo();
+  }
+  if (!('IntersectionObserver' in window)) { ativar(); return; }
+  const obs = new IntersectionObserver((entradas) => {
+    if (entradas[0].isIntersecting) { obs.disconnect(); ativar(); }
+  }, { threshold: 0.4 });
+  obs.observe(secao);
 }
 
 /* ===== Botão flutuante do WhatsApp ===== */
@@ -214,4 +263,5 @@ setInterval(atualizarSelo, 60000);
 iniciarCalculadora();
 iniciarMapa();
 iniciarRevelar();
+iniciarVaga();
 iniciarFab();

@@ -31,7 +31,7 @@ h1,h2,h3,.logo-nome,.carimbo{font-family:'Barlow Condensed',Impact,sans-serif;fo
 h1{font-size:clamp(2.5rem,8vw,5rem)}
 h2{font-size:clamp(1.75rem,5vw,3rem)}
 h3{font-size:1.5rem}
-.mono,.preco,.hero-resumo,.faixa-horas,.calc-total,.calc-horas,.pista-449{font-family:'Space Mono',ui-monospace,monospace;font-weight:700}
+.mono,.preco,.hero-resumo,.faixa-horas,.calc-total,.calc-horas,.vaga-num{font-family:'Space Mono',ui-monospace,monospace;font-weight:700}
 
 /* Botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid transparent;border-radius:6px;font:600 1.0625rem/1 'Barlow',sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:transform 150ms,box-shadow 150ms}
@@ -73,46 +73,36 @@ h3{font-size:1.5rem}
 .botoes{display:flex;flex-direction:column;gap:12px;margin-top:28px}
 .botoes .btn{width:100%}
 
-/* Cena do carro (hero) */
-.cena{padding:24px 24px 32px;background:var(--fundo);border-radius:24px;overflow:hidden}
-.cena-palco{position:relative;aspect-ratio:1200/362}
-.cena-carro,.cena-corpo{position:absolute;inset:0}
-.cena-carro{animation:cena-entrar 1.6s cubic-bezier(.2,.8,.2,1) both}
-.cena-corpo{transform-origin:50% 100%;animation:cena-balanco .7s ease-out 1.3s both}
-.cena-sombra{position:absolute;left:4%;width:92%;top:90%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,27,77,.45),rgba(20,27,77,0))}
-.cena-chassi{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-.cena-roda{position:absolute;z-index:1;width:14.36%;aspect-ratio:1;transform:translate(-50%,-50%)}
-.cena-roda img{width:100%;height:100%;animation:cena-girar 1.6s cubic-bezier(.2,.8,.2,1) both}
-.cena-roda--d{left:13.65%;top:74%}
-.cena-roda--t{left:76.53%;top:75.38%}
-@keyframes cena-entrar{from{transform:translateX(115%)}to{transform:none}}
-@keyframes cena-girar{to{transform:rotate(-720deg)}}
-@keyframes cena-balanco{
-  0%{transform:none}
-  30%{transform:rotate(-.8deg) translateY(1.5%)}
-  65%{transform:rotate(.4deg) translateY(-.6%)}
-  100%{transform:none}
-}
-
-/* Pista */
-.pista{position:relative;height:90px;overflow:hidden;background:var(--azul-noite);container-type:inline-size}
-.pista-linha{position:absolute;left:0;top:50%;width:calc(100% + 48px);height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--amarelo) 0 24px,transparent 24px 48px);animation:pista 1s linear infinite}
-.pista-vaga{position:absolute;right:8%;bottom:10px;width:150px;height:64px;border-inline:6px solid var(--amarelo)}
-.pista-449{position:absolute;right:calc(8% + 55px);top:4px;font-size:.875rem;color:var(--amarelo);line-height:1}
-.carro{position:absolute;left:0;bottom:14px;transform:translateX(calc(92cqw - 135px));animation:estacionar 3.2s cubic-bezier(.3,.8,.3,1) both}
-.roda{animation:girar 3.2s cubic-bezier(.3,.8,.3,1) both}
-.js .pista:not(.na-tela) .carro,.js .pista:not(.na-tela) .roda{animation-play-state:paused}
-@keyframes pista{to{transform:translateX(-48px)}}
-@keyframes estacionar{
-  from{transform:translateX(-140px)}
-  85%{transform:translateX(calc(92cqw - 135px + 3px))}
-  to{transform:translateX(calc(92cqw - 135px))}
-}
-@keyframes girar{to{transform:rotate(1440deg)}}
-@supports (animation-timeline:view()){
-  .pista{view-timeline:--pista block}
-  .js .pista .carro,.js .pista .roda,.js .pista:not(.na-tela) .carro,.js .pista:not(.na-tela) .roda{animation-timing-function:linear;animation-timeline:--pista;animation-range:entry 0% cover 55%;animation-play-state:running;animation-duration:auto}
-}
+/* Vaga 449 */
+.vaga{--cw:min(760px,86vw);--ch:calc(var(--cw)*.30167);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:420px;padding:32px 0 72px;background:#fff}
+.vaga-rotulo{font:800 .9375rem/1 'Barlow Condensed',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--texto-2)}
+.vaga-palco{position:relative;width:var(--cw);height:var(--ch);margin:100px auto calc(var(--ch)*.7 + 20px)}
+.vaga-chao{position:absolute;left:50%;top:calc(var(--ch)*.25);width:calc(var(--cw)*1.1);height:calc(var(--ch)*1.5);transform:translateX(-50%);perspective:600px}
+.vaga-ret{position:absolute;inset:0;border:6px solid #E3E3E3;border-inline-color:#F5B700;border-radius:4px;transform:rotateX(60deg)}
+.vaga-num{position:absolute;left:50%;top:94%;font-size:calc(var(--ch)*.4);line-height:1;color:var(--amarelo);transform:translateX(-50%) rotateX(60deg)}
+.vaga-carro,.vaga-corpo{position:absolute;inset:0}
+.js .vaga:not(.ativa) .vaga-carro{transform:translateX(110vw)}
+.vaga.ativa .vaga-carro{animation:vaga-entrar 1.8s cubic-bezier(.2,.8,.2,1) both}
+.vaga-corpo{transform-origin:50% 100%}
+.vaga.ativa .vaga-corpo{animation:vaga-balanco .3s ease-out 1.8s both}
+.vaga-sombra{position:absolute;left:4%;width:92%;top:88%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,27,77,.4),rgba(20,27,77,0));filter:blur(8px)}
+.vaga-chassi{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.vaga-roda{position:absolute;z-index:1;width:14.36%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.vaga-roda img{width:100%;height:100%}
+.vaga.ativa .vaga-roda img{animation:vaga-girar 1.8s cubic-bezier(.2,.8,.2,1) both}
+.vaga-roda--d{left:13.65%;top:74%}
+.vaga-roda--t{left:76.53%;top:75.38%}
+@keyframes vaga-entrar{from{transform:translateX(110vw)}to{transform:none}}
+@keyframes vaga-girar{to{transform:rotate(-900deg)}}
+@keyframes vaga-balanco{50%{transform:translateY(3px) rotate(-.5deg)}}
+.baloes{position:absolute;inset:0;z-index:3;pointer-events:none}
+.balao{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:130px;height:96px;padding:10px;text-align:center;font:600 .875rem/1.2 'Barlow',sans-serif;color:var(--texto);background:rgba(240,240,240,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.06);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.08);opacity:0;transform:translateY(10px);filter:blur(4px);transition:opacity 450ms,transform 450ms,filter 450ms}
+.balao.on{opacity:1;transform:none;filter:none}
+.balao svg{width:24px;height:24px;flex:none;color:var(--azul);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.balao--e{left:-4%}
+.balao--d{right:-4%}
+.baloes[data-nivel=alto] .balao{top:calc(var(--ch)*.05 - 70px)}
+.baloes[data-nivel=baixo] .balao{top:calc(var(--ch)*.75 - 48px)}
 
 /* Seções */
 .sec{padding:56px 0}
@@ -236,7 +226,6 @@ h3{font-size:1.5rem}
 @media (min-width:1024px){
   .cont{padding-inline:48px}
   body{font-size:1.125rem}
-  .hero-grade{grid-template-columns:1.3fr 1fr;align-items:center;gap:64px}
   .topo-in{gap:24px}
   .topo-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
   .btn--topo{display:inline-flex;min-height:48px;padding:0 20px}
@@ -253,6 +242,5 @@ h3{font-size:1.5rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .revelar,.js .ticket,.js .carimbo{opacity:1;transform:none;clip-path:none}
   .js .carimbo{transform:rotate(var(--giro))}
-  .carro{transform:translateX(calc(92cqw - 135px))!important}
-  .roda{transform:none!important}
+  .js .vaga .vaga-carro{transform:none}
 }
