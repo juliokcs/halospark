@@ -251,20 +251,30 @@
   </section>
 
   <section class="sec sec--clara sec--local" id="como-chegar" aria-labelledby="t-local">
-    <div class="cont local-grade">
-      <div class="mapa revelar" id="mapa">
-        <div class="mapa-ph">
-          <svg viewBox="0 0 40 52" width="44" height="57" aria-hidden="true" focusable="false"><path d="M20 2C10 2 3 9.500 3 19c0 12 17 31 17 31s17-19 17-31C37 9.500 30 2 20 2z" fill="#F5B700"/><circle cx="20" cy="19" r="6.500" fill="#141B4D"/></svg>
-          <button class="btn btn--amarelo" type="button" id="ver-mapa">Ver mapa</button>
+    <div class="cont">
+      <h2 id="t-local" class="revelar">Como chegar</h2>
+      <div class="local-grade">
+        <div class="local-card revelar">
+          <figure class="local-foto">
+            <picture>
+              <source srcset="assets/fachada.webp" type="image/webp">
+              <img src="assets/fachada.jpg" alt="Entrada do Halos Park: rampa ao lado da placa azul e amarela do número 449" width="1200" height="675" loading="lazy">
+            </picture>
+            <figcaption class="local-selo">Procure a placa azul do 449</figcaption>
+          </figure>
+          <address class="local-end">
+            <strong>Rua Dr. Zuquim, 449</strong>
+            <span>Santana · São Paulo · CEP 02035-010</span>
+          </address>
+          <p class="local-dica">A entrada é pela rampa ao lado do prédio. O manobrista recebe você.</p>
+          <div class="local-botoes">
+            <a class="btn btn--amarelo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Dr.+Zuquim,+449,+Santana,+São+Paulo,+SP" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn--contorno" href="https://waze.com/ul?q=Rua%20Dr.%20Zuquim%2C%20449%2C%20Santana%2C%20S%C3%A3o%20Paulo&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+            <a class="btn btn--contorno" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff[formatted_address]=Rua%20Dr.%20Zuquim%2C%20449%2C%20Santana%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Uber</a>
+          </div>
         </div>
-      </div>
-      <div class="local-info revelar" style="--i:1">
-        <h2 id="t-local">Como chegar</h2>
-        <address>Rua Dr. Zuquim, 449<br>Santana, São Paulo, SP<br>CEP 02035-010</address>
-        <p>Entrada pela rampa ao lado do prédio, com a placa azul e amarela do número 449 na parede.</p>
-        <div class="botoes">
-          <a class="btn btn--azul" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Dr.+Zuquim,+449,+Santana,+São+Paulo,+SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
-          <a class="btn btn--contorno" href="https://waze.com/ul?q=Rua%20Dr.%20Zuquim%2C%20449%2C%20Santana%2C%20São%20Paulo&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+        <div class="mapa revelar" style="--i:1">
+          <iframe src="https://www.google.com/maps?q=Rua+Dr.+Zuquim,+449,+Santana,+S%C3%A3o+Paulo,+SP&amp;output=embed" title="Mapa: Halos Park Estacionamento, Rua Dr. Zuquim, 449, Santana, São Paulo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </div>

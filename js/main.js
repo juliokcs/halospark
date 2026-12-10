@@ -5,7 +5,6 @@ const WHATSAPP = '5511977670384';   // DDI+DDD+número, só dígitos
 const TELEFONE = '5511977670384';   // DDI+DDD+número, só dígitos. Vazio = não aparece na página
 const AVALIACAO_URL = 'https://g.page/r/Cc-MUnz27e9WECE/review';
 const MENSAGEM_WHATS = 'Olá! Vi o site do Halos Park e queria uma informação.';
-const MAPA_URL = 'https://www.google.com/maps?q=Rua+Dr.+Zuquim,+449,+Santana,+S%C3%A3o+Paulo,+SP&output=embed';
 
 const PRECO_PRIMEIRA_HORA = 14;
 const PRECO_HORA_ADICIONAL = 4;
@@ -161,21 +160,6 @@ function iniciarCalculadora() {
   desenhar();
 }
 
-/* ===== Mapa sob demanda ===== */
-function iniciarMapa() {
-  const botao = document.getElementById('ver-mapa');
-  if (!botao) return;
-  botao.addEventListener('click', () => {
-    const quadro = document.createElement('iframe');
-    quadro.src = MAPA_URL;
-    quadro.title = 'Mapa: Halos Park Estacionamento, Rua Dr. Zuquim, 449, Santana, São Paulo';
-    quadro.loading = 'lazy';
-    quadro.referrerPolicy = 'no-referrer-when-downgrade';
-    quadro.allowFullscreen = true;
-    document.getElementById('mapa').replaceChildren(quadro);
-  });
-}
-
 /* ===== Animações ao rolar ===== */
 function iniciarRevelar() {
   const alvos = $$('.revelar, .ticket-wrap');
@@ -263,7 +247,6 @@ preencherLinks();
 atualizarSelo();
 setInterval(atualizarSelo, 60000);
 iniciarCalculadora();
-iniciarMapa();
 iniciarRevelar();
 iniciarVaga();
 iniciarFab();
