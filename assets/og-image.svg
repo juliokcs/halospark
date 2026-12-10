@@ -14,12 +14,12 @@
     <rect x="0" y="0" width="22" height="130" fill="#F5B700"/><rect x="108" y="0" width="22" height="130" fill="#F5B700"/>
     <circle cx="65" cy="65" r="22" fill="none" stroke="#fff" stroke-width="10"/>
   </g>
-  <text x="290" y="235" fill="#fff" font-size="120" font-weight="800">HALOS PARK</text>
-  <text x="120" y="360" fill="#A9B2E8" font-size="40" font-weight="800" letter-spacing="8">ESTACIONAMENTO · Nº 449</text>
+  <text x="290" y="240" fill="#fff" font-size="72" font-weight="800">HALOS PARK</text>
+  <text x="120" y="360" fill="#A9B2E8" font-size="35" font-weight="800" letter-spacing="7">ESTACIONAMENTO · Nº 449</text>
   <text x="120" y="480" fill="#fff" font-size="64" font-weight="800">RUA DR. ZUQUIM, 449</text>
   <text x="120" y="525" fill="#A9B2E8" font-size="34" font-weight="800" letter-spacing="3">SANTANA · SÃO PAULO</text>
   <text x="700" y="250" fill="#A9B2E8" font-size="40" font-weight="800" letter-spacing="6">1ª HORA</text>
-  <text x="700" y="370" fill="#F5B700" font-size="104" font-weight="800" font-family="'Space Mono',monospace">R$ 14,00</text>
+  <text x="700" y="370" fill="#F5B700" font-size="82" font-weight="800" font-family="'Space Mono',monospace">R$ 14,00</text>
   <text x="700" y="460" fill="#fff" font-size="46" font-weight="800">DEMAIS R$ 4,00 / HORA</text>
   <g transform="rotate(-8 1020 140)"><circle cx="1020" cy="140" r="56" fill="#F5B700"/><circle cx="1020" cy="140" r="48" fill="none" stroke="#23308A" stroke-width="3"/><text x="1020" y="162" text-anchor="middle" fill="#23308A" font-size="60" font-weight="800">HP</text></g>
 </svg>
