@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# CONFIRMAR: URL definida por scripts/definir-url.js
-Sitemap: https://SEU-SITE.netlify.app/sitemap.xml
+Sitemap: https://halospark.netlify.app/sitemap.xml

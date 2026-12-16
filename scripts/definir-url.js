@@ -2,7 +2,7 @@
 /* Define a URL pública do site em todos os arquivos que a usam
    (canonical, og:url, og:image, twitter:image, robots.txt, sitemap.xml).
    Troque SITE_URL abaixo (ou passe a URL como argumento) e rode: node scripts/definir-url.js */
-const SITE_URL = 'https://SEU-SITE.netlify.app';
+const SITE_URL = 'https://halospark.netlify.app';
 
 const fs = require('fs');
 const path = require('path');
